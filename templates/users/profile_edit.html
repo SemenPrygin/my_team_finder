@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Редактировать профиль — Team Finder{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h2 class="mb-4">Редактировать профиль</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">{{ field.label }}</label>
+                    {% if field.field.widget.input_type == 'file' and user.avatar %}
+                        <div class="mb-2">
+                            <img src="{{ user.avatar.url }}" width="80" height="80"
+                                 class="rounded-circle" style="object-fit:cover;">
+                            <small class="text-muted ms-2">Текущий аватар</small>
+                        </div>
+                    {% endif %}
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger small">{{ field.errors }}</div>
+                    {% endif %}
+                    {% if field.help_text %}
+                        <div class="text-muted small">{{ field.help_text }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a href="{% url 'users:user_detail' user.pk %}" class="btn btn-outline-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

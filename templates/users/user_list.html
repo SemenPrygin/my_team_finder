@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Участники — Team Finder{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Участники</h1>
+
+{% if user.is_authenticated %}
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{% url 'users:user_list' %}"
+       class="btn btn-sm {% if not filter_type %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+        Все
+    </a>
+    <a href="?filter=fav_authors"
+       class="btn btn-sm {% if filter_type == 'fav_authors' %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+        Авторы избранных проектов
+    </a>
+    <a href="?filter=participating_authors"
+       class="btn btn-sm {% if filter_type == 'participating_authors' %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+        Авторы проектов, в которых я участвую
+    </a>
+    <a href="?filter=like_my_projects"
+       class="btn btn-sm {% if filter_type == 'like_my_projects' %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+        Кому нравятся мои проекты
+    </a>
+    <a href="?filter=my_participants"
+       class="btn btn-sm {% if filter_type == 'my_participants' %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+        Участники моих проектов
+    </a>
+</div>
+{% endif %}
+
+<div class="row row-cols-1 row-cols-md-4 g-4">
+    {% for u in page_obj %}
+    <div class="col">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                {% if u.avatar %}
+                    <img src="{{ u.avatar.url }}" width="80" height="80"
+                         class="rounded-circle mb-2" style="object-fit:cover;">
+                {% endif %}
+                <h6 class="card-title mb-1">
+                    <a href="{% url 'users:user_detail' u.pk %}">{{ u.get_full_name }}</a>
+                </h6>
+                <p class="text-muted small mb-2">{{ u.email }}</p>
+                <a href="{% url 'users:user_detail' u.pk %}" class="btn btn-outline-primary btn-sm">
+                    Посмотреть контакты
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p class="text-muted">Никого не найдено.</p>
+    {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?filter={{ filter_type }}&page={{ page_obj.previous_page_number }}">←</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">←</span></li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+            {% else %}
+                <li class="page-item"><a class="page-link" href="?filter={{ filter_type }}&page={{ num }}">{{ num }}</a></li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?filter={{ filter_type }}&page={{ page_obj.next_page_number }}">→</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">→</span></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+{% endblock %}

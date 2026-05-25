@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.name }} — Team Finder{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h1>{{ project.name }}</h1>
+        <span class="badge {% if project.status == 'active' %}bg-success{% else %}bg-secondary{% endif %}">
+            {{ project.get_status_display }}
+        </span>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        {% if user.is_authenticated %}
+            <a href="{% url 'users:toggle_favorite' project.pk %}" class="btn {% if project in user.favorites.all %}btn-warning{% else %}btn-outline-warning{% endif %}">
+                {% if project in user.favorites.all %}★ В избранном{% else %}☆ В избранное{% endif %}
+            </a>
+            {% if user != project.author %}
+                <form method="post" action="{% url 'projects:join_project' project.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn {% if user in project.participants.all %}btn-danger{% else %}btn-success{% endif %}">
+                        {% if user in project.participants.all %}Покинуть проект{% else %}Вступить в проект{% endif %}
+                    </button>
+                </form>
+            {% endif %}
+            {% if user == project.author %}
+                <a href="{% url 'projects:project_edit' project.pk %}" class="btn btn-outline-primary">Редактировать</a>
+                {% if project.status == 'active' %}
+                    <form method="post" action="{% url 'projects:complete_project' project.pk %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-secondary">Завершить проект</button>
+                    </form>
+                {% endif %}
+            {% endif %}
+        {% endif %}
+        <button class="btn btn-outline-dark"
+                onclick="navigator.clipboard.writeText(window.location.href).then(() => alert('Ссылка скопирована!'))">
+            Поделиться
+        </button>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <p>{{ project.description|linebreaks }}</p>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title">Автор</h6>
+                <a href="{% url 'users:user_detail' project.author.pk %}">
+                    {{ project.author.get_full_name }}
+                </a>
+                <hr>
+                <h6>Участники ({{ project.participants.count }})</h6>
+                {% for p in project.participants.all %}
+                    <div><a href="{% url 'users:user_detail' p.pk %}">{{ p.get_full_name }}</a></div>
+                {% empty %}
+                    <small class="text-muted">Пока нет участников</small>
+                {% endfor %}
+                <hr>
+                <small class="text-muted">Создан: {{ project.created_at|date:"d.m.Y" }}</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

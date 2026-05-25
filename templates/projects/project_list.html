@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Проекты — Team Finder{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Проекты</h1>
+    {% if user.is_authenticated %}
+        <a href="{% url 'projects:project_create' %}" class="btn btn-primary">Создать проект</a>
+    {% endif %}
+</div>
+
+<form method="get" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="q" value="{{ query }}" class="form-control"
+               placeholder="Поиск по названию или описанию...">
+        <button type="submit" class="btn btn-outline-secondary">Найти</button>
+        {% if query %}
+            <a href="{% url 'projects:project_list' %}" class="btn btn-outline-danger">✕</a>
+        {% endif %}
+    </div>
+</form>
+
+{% if query %}
+    <p class="text-muted mb-3">Результаты по запросу: <strong>{{ query }}</strong> — найдено {{ page_obj.paginator.count }}</p>
+{% endif %}
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for project in page_obj %}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h5 class="card-title mb-1">
+                        <a href="{% url 'projects:project_detail' project.pk %}">{{ project.name }}</a>
+                    </h5>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'users:toggle_favorite' project.pk %}"
+                           class="btn btn-sm {% if project in user.favorites.all %}btn-warning{% else %}btn-outline-secondary{% endif %} ms-2"
+                           title="{% if project in user.favorites.all %}Убрать из избранного{% else %}В избранное{% endif %}">
+                            ★
+                        </a>
+                    {% endif %}
+                </div>
+                <p class="card-text text-muted mt-2">{{ project.description|truncatewords:20 }}</p>
+                <div class="d-flex align-items-center gap-2 mt-2">
+                    {% if project.author.avatar %}
+                        <img src="{{ project.author.avatar.url }}" width="32" height="32"
+                             class="rounded-circle" style="object-fit:cover;">
+                    {% endif %}
+                    <small class="text-muted">
+                        <a href="{% url 'users:user_detail' project.author.pk %}">{{ project.author.get_full_name }}</a>
+                    </small>
+                </div>
+            </div>
+            <div class="card-footer text-muted">
+                {{ project.created_at|date:"d.m.Y" }}
+                {% if project.status == "completed" %}
+                    <span class="badge bg-secondary ms-2">Завершён</span>
+                {% else %}
+                    <span class="badge bg-success ms-2">Активный</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p class="text-muted">Ничего не найдено.</p>
+    {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?q={{ query }}&page={{ page_obj.previous_page_number }}">←</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">←</span></li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+            {% else %}
+                <li class="page-item"><a class="page-link" href="?q={{ query }}&page={{ num }}">{{ num }}</a></li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?q={{ query }}&page={{ page_obj.next_page_number }}">→</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">→</span></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+{% endblock %}

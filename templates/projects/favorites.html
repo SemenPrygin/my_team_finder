@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Избранное — Team Finder{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Избранное</h1>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for project in projects %}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <a href="{% url 'projects:project_detail' project.pk %}">{{ project.name }}</a>
+                </h5>
+                <p class="card-text text-muted">{{ project.description|truncatewords:20 }}</p>
+            </div>
+            <div class="card-footer text-muted">
+                {{ project.created_at|date:"d.m.Y" }}
+                {% if project.status == "completed" %}
+                <span class="badge bg-secondary ms-2">Завершён</span>
+                {% else %}
+                <span class="badge bg-success ms-2">Активный</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">В избранном пока ничего нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}
