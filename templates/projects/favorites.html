@@ -16,7 +16,7 @@
             </div>
             <div class="card-footer text-muted">
                 {{ project.created_at|date:"d.m.Y" }}
-                {% if project.status == "completed" %}
+                {% if project.status == "closed" %}
                 <span class="badge bg-secondary ms-2">Завершён</span>
                 {% else %}
                 <span class="badge bg-success ms-2">Активный</span>

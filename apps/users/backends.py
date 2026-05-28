@@ -6,8 +6,10 @@ from apps.users.models import User
 class EmailBackend(ModelBackend):
     """Аутентификация по email вместо username."""
 
-    def authenticate(self, request, username=None, password=None, **kwargs):
-        # Django передаёт email в поле username через стандартный authenticate()
+    def authenticate(
+        self, request, username=None, password=None, **kwargs
+    ):
+        # Django передаёт email в поле username через authenticate()
         email = username
         if email is None:
             email = kwargs.get("email")
@@ -19,6 +21,8 @@ class EmailBackend(ModelBackend):
         except User.DoesNotExist:
             return None
 
-        if user.check_password(password) and self.user_can_authenticate(user):
+        if user.check_password(password) and self.user_can_authenticate(
+            user
+        ):
             return user
         return None

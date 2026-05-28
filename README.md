@@ -2,6 +2,15 @@
 
 Веб-приложение для поиска участников в проекты и проектов для участия.
 
+## Автор
+
+**Семён Прыгин** — студент 2 курса, группа МО-2 РБД-2.
+
+Контакты для связи:
+
+- Email (учебная): saprygin@stud.kantiana.ru
+- Email (личная): semik20061@gmail.com
+
 ## Стек
 
 - Python 3.12, Django 5.2
@@ -79,14 +88,14 @@ Get-Content fixtures\create_test_data.py | docker exec -i teamfinder_web python 
 ```
 my_team_finder/
 ├── apps/
-│   ├── projects/       # Модели, вьюхи, формы проектов
-│   └── users/          # Модели, вьюхи, формы пользователей
-├── fixtures/           # Скрипт тестовых данных
-├── templates/          # HTML-шаблоны
+│   ├── projects/# Модели, вьюхи, формы проектов
+│   └── users/# Модели, вьюхи, формы пользователей
+├── fixtures/# Скрипт тестовых данных
+├── templates/# HTML-шаблоны
 │   ├── base.html
 │   ├── projects/
 │   └── users/
-├── team_finder/        # Настройки Django
+├── team_finder/# Настройки Django
 ├── docker-compose.yml
 ├── Dockerfile
 └── manage.py

@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-start mb-4">
     <div>
         <h1>{{ project.name }}</h1>
-        <span class="badge {% if project.status == 'active' %}bg-success{% else %}bg-secondary{% endif %}">
+        <span class="badge {% if project.status == 'open' %}bg-success{% else %}bg-secondary{% endif %}">
             {{ project.get_status_display }}
         </span>
     </div>
@@ -15,7 +15,7 @@
             <a href="{% url 'users:toggle_favorite' project.pk %}" class="btn {% if project in user.favorites.all %}btn-warning{% else %}btn-outline-warning{% endif %}">
                 {% if project in user.favorites.all %}★ В избранном{% else %}☆ В избранное{% endif %}
             </a>
-            {% if user != project.author %}
+            {% if user != project.owner %}
                 <form method="post" action="{% url 'projects:join_project' project.pk %}" class="d-inline">
                     {% csrf_token %}
                     <button type="submit" class="btn {% if user in project.participants.all %}btn-danger{% else %}btn-success{% endif %}">
@@ -23,9 +23,9 @@
                     </button>
                 </form>
             {% endif %}
-            {% if user == project.author %}
+            {% if user == project.owner %}
                 <a href="{% url 'projects:project_edit' project.pk %}" class="btn btn-outline-primary">Редактировать</a>
-                {% if project.status == 'active' %}
+                {% if project.status == 'open' %}
                     <form method="post" action="{% url 'projects:complete_project' project.pk %}" class="d-inline">
                         {% csrf_token %}
                         <button type="submit" class="btn btn-outline-secondary">Завершить проект</button>
@@ -48,8 +48,8 @@
         <div class="card">
             <div class="card-body">
                 <h6 class="card-title">Автор</h6>
-                <a href="{% url 'users:user_detail' project.author.pk %}">
-                    {{ project.author.get_full_name }}
+                <a href="{% url 'users:user_detail' project.owner.pk %}">
+                    {{ project.owner.get_full_name }}
                 </a>
                 <hr>
                 <h6>Участники ({{ project.participants.count }})</h6>

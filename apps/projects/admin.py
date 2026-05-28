@@ -5,7 +5,7 @@ from .models import Project
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ("name", "author", "status", "created_at")
+    list_display = ("name", "owner", "status", "created_at")
     list_filter = ("status",)
-    search_fields = ("name", "author__email")
-    raw_id_fields = ("author", "participants")
+    search_fields = ("name", "owner__email")
+    raw_id_fields = ("owner", "participants")

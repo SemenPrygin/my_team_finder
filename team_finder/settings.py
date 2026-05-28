@@ -72,11 +72,12 @@ AUTHENTICATION_BACKENDS = [
 
 AUTH_USER_MODEL = "users.User"
 
+_PWD = "django.contrib.auth.password_validation"
 AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
-    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
-    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+    {"NAME": f"{_PWD}.UserAttributeSimilarityValidator"},
+    {"NAME": f"{_PWD}.MinimumLengthValidator"},
+    {"NAME": f"{_PWD}.CommonPasswordValidator"},
+    {"NAME": f"{_PWD}.NumericPasswordValidator"},
 ]
 
 LANGUAGE_CODE = "ru-ru"
@@ -96,8 +97,4 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Пагинация
-PROJECTS_PER_PAGE = 12
-USERS_PER_PAGE = 12
-
-LOGIN_URL = "/users/login/"
+LOGIN_URL = "users:login"

@@ -44,18 +44,18 @@
                 </div>
                 <p class="card-text text-muted mt-2">{{ project.description|truncatewords:20 }}</p>
                 <div class="d-flex align-items-center gap-2 mt-2">
-                    {% if project.author.avatar %}
-                        <img src="{{ project.author.avatar.url }}" width="32" height="32"
+                    {% if project.owner.avatar %}
+                        <img src="{{ project.owner.avatar.url }}" width="32" height="32"
                              class="rounded-circle" style="object-fit:cover;">
                     {% endif %}
                     <small class="text-muted">
-                        <a href="{% url 'users:user_detail' project.author.pk %}">{{ project.author.get_full_name }}</a>
+                        <a href="{% url 'users:user_detail' project.owner.pk %}">{{ project.owner.get_full_name }}</a>
                     </small>
                 </div>
             </div>
             <div class="card-footer text-muted">
                 {{ project.created_at|date:"d.m.Y" }}
-                {% if project.status == "completed" %}
+                {% if project.status == "closed" %}
                     <span class="badge bg-secondary ms-2">Завершён</span>
                 {% else %}
                     <span class="badge bg-success ms-2">Активный</span>

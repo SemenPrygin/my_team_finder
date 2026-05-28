@@ -6,7 +6,13 @@ from apps.users.models import User
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
-    list_display = ("email", "name", "surname", "is_staff", "is_active")
+    list_display = (
+        "email",
+        "name",
+        "surname",
+        "is_staff",
+        "is_active",
+    )
     list_filter = ("is_staff", "is_active")
     search_fields = ("email", "name", "surname")
     ordering = ("id",)
@@ -15,7 +21,16 @@ class UserAdmin(BaseUserAdmin):
         (None, {"fields": ("email", "password")}),
         (
             "Личные данные",
-            {"fields": ("name", "surname", "avatar", "phone", "github_url", "about")},
+            {
+                "fields": (
+                    "name",
+                    "surname",
+                    "avatar",
+                    "phone",
+                    "github_url",
+                    "about",
+                )
+            },
         ),
         (
             "Права",
@@ -29,7 +44,10 @@ class UserAdmin(BaseUserAdmin):
                 )
             },
         ),
-        ("Вариант 1 — Избранное", {"fields": ("favorites",)}),
+        (
+            "Вариант 1 — Избранное",
+            {"fields": ("favorites",)},
+        ),
     )
 
     add_fieldsets = (
@@ -37,7 +55,14 @@ class UserAdmin(BaseUserAdmin):
             None,
             {
                 "classes": ("wide",),
-                "fields": ("email", "name", "surname", "phone", "password1", "password2"),
+                "fields": (
+                    "email",
+                    "name",
+                    "surname",
+                    "phone",
+                    "password1",
+                    "password2",
+                ),
             },
         ),
     )

@@ -46,11 +46,11 @@
         <hr>
 
         <h5>Проекты автора</h5>
-        {% for project in profile_user.own_projects.all %}
+        {% for project in profile_user.owned_projects.all %}
             <div class="card mb-2">
                 <div class="card-body py-2">
                     <a href="{% url 'projects:project_detail' project.pk %}">{{ project.name }}</a>
-                    <span class="badge {% if project.status == 'active' %}bg-success{% else %}bg-secondary{% endif %} ms-2">
+                    <span class="badge {% if project.status == 'open' %}bg-success{% else %}bg-secondary{% endif %} ms-2">
                         {{ project.get_status_display }}
                     </span>
                 </div>
@@ -60,7 +60,7 @@
         {% endfor %}
 
         <h5 class="mt-4">Участвует в проектах</h5>
-        {% for project in profile_user.participating_projects.all %}
+        {% for project in profile_user.participated_projects.all %}
             <div class="card mb-2">
                 <div class="card-body py-2">
                     <a href="{% url 'projects:project_detail' project.pk %}">{{ project.name }}</a>

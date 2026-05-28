@@ -8,23 +8,23 @@
 {% if user.is_authenticated %}
 <div class="d-flex flex-wrap gap-2 mb-4">
     <a href="{% url 'users:user_list' %}"
-       class="btn btn-sm {% if not filter_type %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+       class="btn btn-sm {% if not filter_type %}btn-primary{% else %}btn-outline-primary{% endif %}">
         Все
     </a>
     <a href="?filter=fav_authors"
-       class="btn btn-sm {% if filter_type == 'fav_authors' %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+       class="btn btn-sm {% if filter_type == 'fav_authors' %}btn-primary{% else %}btn-outline-primary{% endif %}">
         Авторы избранных проектов
     </a>
     <a href="?filter=participating_authors"
-       class="btn btn-sm {% if filter_type == 'participating_authors' %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+       class="btn btn-sm {% if filter_type == 'participating_authors' %}btn-primary{% else %}btn-outline-primary{% endif %}">
         Авторы проектов, в которых я участвую
     </a>
     <a href="?filter=like_my_projects"
-       class="btn btn-sm {% if filter_type == 'like_my_projects' %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+       class="btn btn-sm {% if filter_type == 'like_my_projects' %}btn-primary{% else %}btn-outline-primary{% endif %}">
         Кому нравятся мои проекты
     </a>
     <a href="?filter=my_participants"
-       class="btn btn-sm {% if filter_type == 'my_participants' %}btn-secondary{% else %}btn-outline-secondary{% endif %}">
+       class="btn btn-sm {% if filter_type == 'my_participants' %}btn-primary{% else %}btn-outline-primary{% endif %}">
         Участники моих проектов
     </a>
 </div>

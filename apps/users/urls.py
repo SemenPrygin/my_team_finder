@@ -1,4 +1,5 @@
 from django.urls import path
+
 from . import views
 
 app_name = "users"
@@ -10,6 +11,14 @@ urlpatterns = [
     path("login/", views.login_view, name="login"),
     path("logout/", views.logout_view, name="logout"),
     path("profile/edit/", views.profile_edit, name="profile_edit"),
-    path("password/change/", views.password_change, name="password_change"),
-    path("favorites/<int:pk>/toggle/", views.toggle_favorite, name="toggle_favorite"),
+    path(
+        "password/change/",
+        views.password_change,
+        name="password_change",
+    ),
+    path(
+        "favorites/<int:pk>/toggle/",
+        views.toggle_favorite,
+        name="toggle_favorite",
+    ),
 ]
