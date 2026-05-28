@@ -1,0 +1,7 @@
+﻿.env
+__pycache__/
+*.pyc
+*.pyo
+.tmp.driveupload/
+ревью/
+Ревью.txt
